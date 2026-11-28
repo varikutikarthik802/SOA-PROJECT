@@ -1,0 +1,179 @@
+{
+  "info": {
+    "_postman_id": "ps004-hospitality-collection",
+    "name": "PS004 - Multi-Property Hospitality System",
+    "description": "Complete API collection routed via Spring Cloud API Gateway (http://localhost:8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth Service",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"guest1\",\n  \"email\": \"guest1@example.com\",\n  \"password\": \"password123\",\n  \"fullName\": \"Demo Guest\",\n  \"phone\": \"+91 9876543210\",\n  \"role\": \"CUSTOMER\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login (Customer / Owner / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@stayease.com\",\n  \"password\": \"customer123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Property Service",
+      "item": [
+        {
+          "name": "Get Approved Properties (Public)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties/public"
+          }
+        },
+        {
+          "name": "Search Properties by City",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties/public/search?city=Mumbai"
+          }
+        },
+        {
+          "name": "Create Property (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sunrise Regency\",\n  \"address\": \"45 MG Road\",\n  \"city\": \"Bengaluru\",\n  \"state\": \"Karnataka\",\n  \"country\": \"India\",\n  \"description\": \"Modern business hotel in city center.\",\n  \"totalRooms\": 25\n}"
+            },
+            "url": "{{baseUrl}}/api/properties"
+          }
+        },
+        {
+          "name": "Approve Property (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/properties/admin/1/status?status=APPROVED"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Room Service",
+      "item": [
+        {
+          "name": "Get Rooms by Property",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms/public/property/1"
+          }
+        },
+        {
+          "name": "Create Room (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 1,\n  \"roomNumber\": \"305\",\n  \"roomType\": \"DELUXE\",\n  \"pricePerNight\": 5000,\n  \"capacity\": 2,\n  \"description\": \"City view deluxe room\",\n  \"amenities\": \"WiFi, AC, TV, Breakfast\"\n}"
+            },
+            "url": "{{baseUrl}}/api/rooms"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Reservation, Payment & Notification",
+      "item": [
+        {
+          "name": "Check Room Availability",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/reservations/check-availability?roomId=1&checkIn=2026-12-20&checkOut=2026-12-22"
+          }
+        },
+        {
+          "name": "Create Reservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": 1,\n  \"propertyId\": 1,\n  \"checkIn\": \"2026-12-20\",\n  \"checkOut\": \"2026-12-22\",\n  \"guestName\": \"Ananya Patel\",\n  \"guestEmail\": \"customer@stayease.com\",\n  \"guestPhone\": \"+91 9000000003\"\n}"
+            },
+            "url": "{{baseUrl}}/api/reservations?pricePerNight=4500"
+          }
+        },
+        {
+          "name": "Process Simulated Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservationId\": 1,\n  \"amount\": 9000,\n  \"method\": \"CREDIT_CARD\"\n}"
+            },
+            "url": "{{baseUrl}}/api/payments/process"
+          }
+        },
+        {
+          "name": "Confirm Reservation",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/reservations/1/confirm"
+          }
+        },
+        {
+          "name": "Get My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/notifications/my-notifications"
+          }
+        }
+      ]
+    }
+  ]
+}

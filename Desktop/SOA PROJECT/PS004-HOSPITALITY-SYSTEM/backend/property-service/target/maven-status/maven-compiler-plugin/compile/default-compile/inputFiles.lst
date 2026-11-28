@@ -1,0 +1,8 @@
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\PropertyServiceApplication.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\dto\PropertyDTO.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\config\SecurityConfig.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\controller\PropertyController.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\exception\GlobalExceptionHandler.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\entity\Property.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\repository\PropertyRepository.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\property-service\src\main\java\com\ps004\property\service\PropertyService.java

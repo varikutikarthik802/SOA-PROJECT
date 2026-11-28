@@ -1,0 +1,3 @@
+com\ps004\gateway\filter\JwtAuthenticationFilter.class
+com\ps004\gateway\ApiGatewayApplication.class
+com\ps004\gateway\filter\JwtAuthenticationFilter$Config.class

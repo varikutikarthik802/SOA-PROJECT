@@ -1,0 +1,12 @@
+com\ps004\property\service\PropertyService.class
+com\ps004\property\dto\PropertyDTO$Response.class
+com\ps004\property\dto\PropertyDTO$CreateRequest.class
+com\ps004\property\repository\PropertyRepository.class
+com\ps004\property\exception\GlobalExceptionHandler.class
+com\ps004\property\config\SecurityConfig.class
+com\ps004\property\controller\PropertyController.class
+com\ps004\property\entity\Property$Status.class
+com\ps004\property\PropertyServiceApplication.class
+com\ps004\property\entity\Property$PropertyBuilder.class
+com\ps004\property\entity\Property.class
+com\ps004\property\dto\PropertyDTO.class

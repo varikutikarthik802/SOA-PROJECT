@@ -1,0 +1,11 @@
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\service\AuthService.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\dto\AuthDTO.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\config\SecurityConfig.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\security\CustomUserDetailsService.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\AuthServiceApplication.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\entity\User.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\repository\UserRepository.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\controller\AuthController.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\security\JwtTokenProvider.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\config\DataSeeder.java
+C:\Users\varik\Desktop\SOA PROJECT\PS004-HOSPITALITY-SYSTEM\backend\auth-service\src\main\java\com\ps004\auth\exception\GlobalExceptionHandler.java
